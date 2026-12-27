@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>САКУРА-ДО: храмовое путешествие по Японии — 9 человек</title>
+<style>
+:root{
+  --rice:#f6f1e7; --paper:#fffdf7; --ink:#22252a; --ink-soft:#5a5f66;
+  --vermilion:#c73e2e; --indigo:#2b4162; --gold:#c9a227; --matcha:#6f8f6a;
+  --line:#e4dccb;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PT Sans",Arial,sans-serif;background:var(--rice);color:var(--ink);font-size:16px;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+a{color:var(--indigo)}
+:focus-visible{outline:3px solid var(--vermilion);outline-offset:2px}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(246,241,231,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;letter-spacing:.12em;font-size:15px}
+.brand svg{width:30px;height:30px}
+.nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--ink-soft);font-size:14px;padding:6px 10px;border-radius:20px;transition:.2s}
+.nav-links a:hover{color:var(--vermilion);background:#fff}
+/* HERO */
+header{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+.hero-art{position:absolute;inset:0;z-index:0}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero-in{position:relative;z-index:1;padding:120px 0 60px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--vermilion);color:#fff;font-size:13px;letter-spacing:.2em;text-transform:uppercase;padding:7px 16px;border-radius:2px}
+h1.hero-title{font-size:clamp(40px,7vw,76px);line-height:1.05;margin:20px 0 14px;max-width:760px;color:var(--ink)}
+h1 .accent{color:var(--vermilion)}
+.hero-sub{max-width:560px;font-size:18px;color:var(--ink-soft);margin-bottom:30px}
+.stats{display:flex;gap:34px;flex-wrap:wrap}
+.stat b{display:block;font-family:Georgia,serif;font-size:34px;color:var(--ink)}
+.stat span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;padding:14px 28px;border-radius:2px;font-size:15px;letter-spacing:.06em;transition:.25s;cursor:pointer;border:none}
+.btn-red{background:var(--vermilion);color:#fff}
+.btn-red:hover{background:#a83226;transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--rice)}
+/* SECTIONS */
+section{padding:84px 0}
+.sec-head{margin-bottom:44px}
+.sec-num{font-family:Georgia,serif;color:var(--vermilion);font-size:14px;letter-spacing:.25em}
+.sec-head h2{font-size:clamp(28px,4vw,42px);margin-top:8px}
+.sec-head p{color:var(--ink-soft);max-width:640px;margin-top:10px}
+.wave{display:block;width:100%;height:26px}
+/* DAYS */
+.timeline{position:relative;padding-left:26px;border-left:2px solid var(--line)}
+.day{position:relative;display:grid;grid-template-columns:220px 1fr;gap:26px;padding:26px 0;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.day.show{opacity:1;transform:none}
+.day::before{content:"";position:absolute;left:-35px;top:40px;width:14px;height:14px;border-radius:50%;background:var(--vermilion);border:3px solid var(--rice);box-shadow:0 0 0 2px var(--vermilion)}
+.day-art{width:220px;height:170px;border-radius:4px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.day-art svg{width:100%;height:100%;display:block}
+.day-body h3{font-size:22px;margin-bottom:2px}
+.day-body .jp-route{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--vermilion);margin-bottom:10px}
+.day-body p{color:var(--ink-soft);font-size:15px}
+.day-points{margin-top:10px;list-style:none}
+.day-points li{font-size:14px;padding:3px 0 3px 22px;position:relative}
+.day-points li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+@media(max-width:720px){.day{grid-template-columns:1fr}.day-art{width:100%;height:180px}}
+/* TEMPLES */
+.temples{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.temple{background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.temple:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(34,37,42,.12)}
+.temple-art{aspect-ratio:16/10;background:#eee}
+.temple-art svg{width:100%;height:100%;display:block}
+.temple-body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.temple-body h3{font-size:19px;margin-bottom:4px}
+.temple-loc{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--matcha);margin-bottom:10px}
+.temple-body p{font-size:14px;color:var(--ink-soft);flex:1}
+.temple-tag{margin-top:12px;align-self:flex-start;font-size:12px;padding:4px 10px;border:1px solid var(--gold);color:#8a6d12;border-radius:2px}
+@media(max-width:900px){.temples{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.temples{grid-template-columns:1fr}}
+/* PREMIUM */
+#premium{background:var(--indigo);color:#f2ede2}
+#premium .sec-num{color:var(--gold)}
+#premium .sec-head p{color:#c8cede}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.tier{background:#fdfaf2;color:var(--ink);border-radius:6px;padding:30px 26px;display:flex;flex-direction:column;cursor:pointer;transition:.25s;border:2px solid transparent;position:relative}
+.tier:hover{transform:translateY(-4px)}
+.tier.selected{border-color:var(--vermilion);box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.tier-name{font-family:Georgia,serif;font-size:22px}
+.tier-mark{position:absolute;top:-12px;right:18px;background:var(--gold);color:#3a2c00;font-size:11px;letter-spacing:.14em;padding:4px 12px;border-radius:2px;text-transform:uppercase}
+.tier-price{margin:12px 0 4px;font-family:Georgia,serif;font-size:34px}
+.tier-price span{font-size:14px;color:var(--ink-soft);font-family:"PT Sans",Arial,sans-serif}
+.tier-feats{list-style:none;margin:16px 0 20px;flex:1}
+.tier-feats li{font-size:14px;padding:5px 0 5px 24px;position:relative;color:var(--ink-soft)}
+.tier-feats li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:2.5px solid var(--matcha);border-bottom:2.5px solid var(--matcha);transform:rotate(-45deg)}
+.tier .pick{background:var(--indigo);color:#fff;text-align:center;padding:12px;border-radius:3px;font-size:14px;letter-spacing:.08em}
+.tier[data-tier="premium"] .pick{background:var(--vermilion)}
+@media(max-width:860px){.tiers{grid-template-columns:1fr}}
+/* CALC */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px}
+.calc-line{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.calc-line label{font-size:14px;color:var(--ink-soft)}
+.calc-line .val{font-family:Georgia,serif;font-size:17px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--vermilion)}
+.num-input{width:76px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;font-size:16px;font-family:Georgia,serif;text-align:center;background:#fff}
+.total-box{text-align:center;padding:10px 0 4px}
+.total-box .cap{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.total-box .sum{font-family:Georgia,serif;font-size:clamp(36px,5vw,52px);color:var(--vermilion)}
+.total-box .pp{font-size:15px;color:var(--ink-soft);margin-top:4px}
+.donut-wrap{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.legend{font-size:13px;color:var(--ink-soft)}
+.legend div{display:flex;align-items:center;gap:8px;padding:3px 0}
+.legend i{width:11px;height:11px;border-radius:2px;flex:none}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+/* TIPS */
+.tips{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tip{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);padding:18px 20px;border-radius:4px}
+.tip svg{width:34px;height:34px;flex:none;margin-top:2px}
+.tip b{display:block;font-size:15px;margin-bottom:3px}
+.tip span{font-size:14px;color:var(--ink-soft)}
+@media(max-width:720px){.tips{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#aeb3ba;padding:40px 0;text-align:center;font-size:14px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.day,.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="4" fill="#c73e2e"/><path d="M6 14h28M10 10h20M13 14v18M27 14v18" stroke="#fff" stroke-width="3" fill="none"/></svg>САКУРА-ДО</div>
+  <div class="nav-links">
+    <a href="#route">Маршрут</a><a href="#temples">Храмы</a><a href="#premium">Премиум</a><a href="#budget">Бюджет</a><a href="#tips">Советы</a>
+  </div>
+</div></nav>
+
+<header>
+  <div class="hero-art"><svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1440" height="800" fill="#f6f1e7"/>
+    <circle cx="1080" cy="180" r="95" fill="#c73e2e" opacity=".85"/>
+    <path d="M0 560 Q 300 470 640 545 T 1440 520 V800 H0 Z" fill="#2b4162" opacity=".12"/>
+    <path d="M0 640 Q 360 560 760 630 T 1440 610 V800 H0 Z" fill="#2b4162" opacity=".2"/>
+    <!-- Fuji -->
+    <path d="M860 560 L1060 260 L1120 340 L1160 300 L1330 560 Z" fill="#cdd6e2"/>
+    <path d="M1020 340 L1060 260 L1120 340 L1090 330 Z" fill="#fff"/>
+    <!-- pagoda -->
+    <g transform="translate(560,330)">
+      <rect x="66" y="250" width="14" height="60" fill="#7a4a2b"/>
+      <g fill="#c73e2e"><rect x="28" y="240" width="90" height="12"/><rect x="36" y="196" width="74" height="12"/><rect x="44" y="154" width="58" height="12"/><rect x="52" y="114" width="42" height="12"/><rect x="60" y="76" width="26" height="12"/></g>
+      <g fill="#e8b64c"><rect x="34" y="228" width="78" height="12"/><rect x="42" y="186" width="62" height="12"/><rect x="50" y="146" width="46" height="12"/><rect x="57" y="108" width="32" height="12"/></g>
+      <path d="M62 76 L73 46 L84 76 Z" fill="#c9a227"/><circle cx="73" cy="40" r="6" fill="#c9a227"/>
+    </g>
+    <!-- sakura trees -->
+    <g fill="#f0b6c8"><circle cx="150" cy="620" r="70"/><circle cx="250" cy="600" r="55"/><circle cx="95" cy="660" r="45"/></g>
+    <g fill="#e291ac"><circle cx="200" cy="650" r="40"/><circle cx="130" cy="680" r="30"/></g>
+    <rect x="222" y="640" width="10" height="80" fill="#7a4a2b"/>
+    <g fill="#f0b6c8"><circle cx="1290" cy="640" r="66"/><circle cx="1390" cy="625" r="48"/></g>
+    <rect x="1348" y="660" width="9" height="70" fill="#7a4a2b"/>
+    <!-- petals -->
+    <g fill="#f0b6c8" opacity=".9"><circle cx="380" cy="240" r="6"/><circle cx="470" cy="160" r="5"/><circle cx="700" cy="120" r="6"/><circle cx="900" cy="210" r="5"/><circle cx="1240" cy="140" r="6"/><circle cx="340" cy="420" r="5"/><circle cx="1180" cy="420" r="5"/></g>
+    <!-- torii -->
+    <g transform="translate(880,560)" fill="#c73e2e"><rect x="0" y="8" width="150" height="10" rx="3"/><rect x="8" y="0" width="134" height="8" rx="3"/><rect x="18" y="10" width="12" height="120"/><rect x="120" y="10" width="12" height="120"/></g>
+  </svg></div>
+  <div class="wrap hero-in">
+    <span class="kicker">Япония · 9 путешественников · 7 дней</span>
+    <h1 class="hero-title">Храмовое путешествие от Токио до <span class="accent">Киото</span></h1>
+    <p class="hero-sub">Большая поездка для девяти человек: синтоистские святыни, буддийские монастыри, бамбуковые рощи и гора Фудзи — с продуманным маршрутом и групповым бюджетом.</p>
+    <div class="stats">
+      <div class="stat"><b>9</b><span>путешественников</span></div>
+      <div class="stat"><b>7</b><span>дней пути</span></div>
+      <div class="stat"><b>12</b><span>храмов и святынь</span></div>
+      <div class="stat"><b>3</b><span>города-крепости духа</span></div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="#budget">Рассчитать бюджет</a>
+      <a class="btn btn-ghost" href="#route">Смотреть маршрут</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ МАРШРУТ ============ -->
+<section id="route">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">01 · МАРШРУТ</div>
+    <h2>Семь дней от Токио до Никко</h2>
+    <p>Классическая дуга «Токио — Киото» для большой компании: сначала неон и Асакуса, затем древние столицы Камакура и Киото, олени Нары и золочёные алтари Никко.</p>
+  </div>
+  <div class="timeline">
+    <div class="day">
+      <div class="day-art"><svg viewBox="0 0 220 170"><rect width="220" height="170" fill="#fdeef0"/><rect x="0" y="130" width="220" height="40" fill="#2b4162" opacity=".18"/><g transform="translate(58,20)"><g fill="#c73e2e"><rect x="6" y="100" width="92" height="10"/><rect x="14" y="66" width="76" height="10"/><rect x="22" y="36" width="60" height="10"/><rect x="30" y="12" width="44" height="10"/></g><g fill="#e8b64c"><rect x="11" y="90" width="82" height="10"/><rect x="18" y="56" width="68" height="10"/><rect x="26" y="26" width="52" height="10"/></g><path d="M40 12 L52 -8 L64 12 Z" fill="#c9a227"/></g><circle cx="185" cy="30" r="18" fill="#c73e2e" opacity=".8"/><g transform="translate(14,96)"><rect width="26" height="40" rx="12" fill="#c73e2e"/><rect x="8" y="4" width="10" height="10" rx="2" fill="#fdeef0"/><text x="13" y="32" font-size="10" text-anchor="middle" fill="#fdeef0">福</text></g></svg></div>
+      <div class="day-body">
+        <h3>День 1–2 · Токио и Асакуса</h3>
+        <div class="jp-route">Сэнсодзи · небо со Скидри · Уэно</div>
+        <p>Прилёт, заселение, и вечером — старейший храм Токио: огромные красные фонари Каминаримон и аллея Накамисэ со сладостями.</p>
+        <ul class="day-points">
+          <li>Храм Сэнсодзи и пятиэтажная пагода</li>
+          <li>Прогулка по кварталу Асакуса и набережной Сумиды</li>
+          <li>Смотровая площадка Tokyo Skytree на закате</li>
+        </ul>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-art"><svg viewBox="0 0 220 170"><rect width="220" height="170" fill="#eef3f6"/><rect x="0" y="120" width="220" height="50" fill="#7f9fb6" opacity=".5"/><path d="M60 132 q 10 -18 24 0 q 10 12 0 14 h -26 q -8 -6 2 -14 Z" fill="#9c8a6d"/><circle cx="72" cy="112" r="22" fill="#b3a184"/><path d="M50 100 q 22 -26 44 0 q -6 8 -22 8 q -16 0 -22 -8 Z" fill="#8a7a5e"/><path d="M150 40 h40 M150 48 h30 M156 48 v40 M184 48 v40 M146 88 h48" stroke="#2b4162" stroke-width="6" fill="none"/><path d="M162 88 v30 h18 v-30" stroke="#2b4162" stroke-width="5" fill="none"/><circle cx="40" cy="36" r="14" fill="#c73e2e" opacity=".5"/></svg></div>
+      <div class="day-body">
+        <h3>День 3 · Камакура и побережье</h3>
+        <div class="jp-route">Котоку-ин · Хасэ-дэра · море</div>
+        <p>Однодневная поездка к бронзовому Великому Будде XIII века и храму на скале с видом на залив Сагами.</p>
+        <ul class="day-points">
+          <li>Большой Будда Камакуры — внутрь статуи можно зайти</li>
+          <li>Хасэ-дэра: сад камней и 11-метровая Каннон</li>
+          <li>Улица Комати-дори с сямэном и матча-мороженым</li>
+        </ul>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-art"><svg viewBox="0 0 220 170"><rect width="220" height="170" fill="#f9ede4"/><g fill="#c73e2e"><rect x="-8" y="30" width="236" height="14"/><rect x="-8" y="66" width="236" height="14"/><rect x="-8" y="102" width="236" height="14"/><rect x="-8" y="138" width="236" height="14"/></g><g fill="#a83226"><rect x="30" y="20" width="10" height="140"/><rect x="180" y="20" width="10" height="140"/><rect x="52" y="40" width="9" height="120"/><rect x="158" y="40" width="9" height="120"/></g><path d="M96 160 h28 l-14 -70 Z" fill="#2b4162" opacity=".15"/></svg></div>
+      <div class="day-body">
+        <h3>День 4 · Киото: Фусими Инари</h3>
+        <div class="jp-route">10 000 алых ворот · Инари-сан</div>
+        <p>Переносим базу в Киото. Встречаем рассвет в туннеле из тысяч красных ворот-торий, взбираясь к вершине священной горы Инари.</p>
+        <ul class="day-points">
+          <li>Подъём по тропе торий до смотровой Ёцуцудзи</li>
+          <li>Статуи лисиц-кицунэ — посланниц богини риса</li>
+          <li>Вечером — квартал Гион и чайные домики Ханамикодзи</li>
+        </ul>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-art"><svg viewBox="0 0 220 170"><rect width="220" height="170" fill="#eaf1e8"/><g stroke="#5d7d5a" stroke-width="9" fill="none"><path d="M30 170 V30"/><path d="M70 170 V20"/><path d="M110 170 V26"/><path d="M150 170 V18"/><path d="M190 170 V32"/></g><g fill="#7fa376"><ellipse cx="30" cy="22" rx="16" ry="10"/><ellipse cx="70" cy="12" rx="16" ry="10"/><ellipse cx="110" cy="18" rx="16" ry="10"/><ellipse cx="150" cy="10" rx="16" ry="10"/><ellipse cx="190" cy="24" rx="16" ry="10"/></g><rect x="86" y="96" width="48" height="74" fill="#e8dcc0"/><path d="M86 96 h48 l-8 74 h-32 Z" fill="#f2e9d4"/><text x="110" y="140" font-size="16" text-anchor="middle" fill="#2b4162">祇</text></svg></div>
+      <div class="day-body">
+        <h3>День 5 · Киото: золото и бамбук</h3>
+        <div class="jp-route">Кинкаку-дзи · Арасияма · рёан-дзи</div>
+        <p>Золотой павильон в зеркале пруда, роща Арасияма, где стебли бамбука выше 20 метров, и сад из пятнадцати камней Рёан-дзи.</p>
+        <ul class="day-points">
+          <li>Кинкаку-дзи — Золотой павильон с покрытием из сусального золота</li>
+          <li>Бамбуковая роща Арасияма и мост Тогэцукё</li>
+          <li>Чайная церемония в саду камней</li>
+        </ul>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-art"><svg viewBox="0 0 220 170"><rect width="220" height="170" fill="#fdf3e7"/><rect x="0" y="118" width="220" height="52" fill="#d8c9a8"/><path d="M60 118 L80 60 L100 118 Z" fill="#c99b5e"/><circle cx="80" cy="52" r="12" fill="#c99b5e"/><path d="M150 118 L164 76 L178 118 Z" fill="#b3813f"/><circle cx="164" cy="70" r="8" fill="#b3813f"/><g fill="#8a5a2b"><circle cx="36" cy="104" r="10"/><circle cx="196" cy="106" r="9"/></g><g fill="#8a5a2b"><ellipse cx="30" cy="94" rx="4" ry="7"/><ellipse cx="42" cy="94" rx="4" ry="7"/></g><g fill="#8a5a2b"><ellipse cx="190" cy="97" rx="4" ry="7"/><ellipse cx="202" cy="97" rx="4" ry="7"/></g><circle cx="150" cy="30" r="16" fill="#e8b64c" opacity=".7"/></svg></div>
+      <div class="day-body">
+        <h3>День 6–7 · Нара, Никко и дорога домой</h3>
+        <div class="jp-route">Тодай-дзи · Тосёгу · перелёт</div>
+        <p>Гигантский Будда в самом большом деревянном зале мира и ручные олени Нарского парка, затем золочёный алтарь Тосёгу в Никко — и вылет домой.</p>
+        <ul class="day-points">
+          <li>Тодай-дзи: бронзовый Будда высотой 15 метров</li>
+          <li>Святилище Тосёгу: резьба трёх «обезьян мудрости»</li>
+          <li>Вечерний перелёт Токио → Москва</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ ХРАМЫ ============ -->
+<section id="temples" style="background:#fffdf7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">02 · СВЯТЫНИ</div>
+    <h2>Шесть мест, ради которых ехать</h2>
+    <p>От столетних буддийских монастырей до синтоистских святилищ в лесу. Каждое — отдельный день маршрута.</p>
+  </div>
+  <div class="temples">
+    <div class="temple reveal"><div class="temple-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#fdeef0"/><g transform="translate(110,60)"><g fill="#c73e2e"><rect x="10" y="60" width="90" height="10"/><rect x="18" y="34" width="74" height="10"/><rect x="26" y="12" width="58" height="10"/></g><g fill="#e8b64c"><rect x="15" y="50" width="80" height="10"/><rect x="22" y="23" width="66" height="10"/></g><path d="M48 12 L55 -6 L62 12 Z" fill="#c9a227"/></g><rect x="0" y="160" width="320" height="40" fill="#2b4162" opacity=".15"/><g transform="translate(22,120)"><rect width="34" height="52" rx="14" fill="#c73e2e"/><rect x="11" y="6" width="12" height="12" rx="2" fill="#fdeef0"/></g></svg></div>
+      <div class="temple-body"><h3>Сэнсодзи</h3><div class="temple-loc">Токио · Асакуса · 645 год</div><p>Старейший храм Токио. Красные фонари Ворот Грома, дым благовоний, исцеляющий, как верят, недуги, и торговая улица Накамисэ.</p><span class="temple-tag">вход свободный</span></div></div>
+    <div class="temple reveal"><div class="temple-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#eef3f6"/><rect x="0" y="150" width="320" height="50" fill="#7f9fb6" opacity=".45"/><path d="M110 150 q 30 -46 66 0 q 14 18 0 22 h -70 q -12 -10 4 -22 Z" fill="#9c8a6d"/><circle cx="143" cy="94" r="30" fill="#b3a184"/><path d="M112 84 q 31 -36 62 0 q -8 10 -31 10 q -23 0 -31 -10 Z" fill="#8a7a5e"/><circle cx="250" cy="40" r="20" fill="#c73e2e" opacity=".55"/></svg></div>
+      <div class="temple-body"><h3>Котоку-ин</h3><div class="temple-loc">Камакура · Большой Будда</div><p>Бронзовая статуя Будды Амитабхи высотой 13 метров, отлитая в 1252 году. Пережила цунами и землетрясения — полая внутри, можно войти.</p><span class="temple-tag">200 ¥ вход</span></div></div>
+    <div class="temple reveal"><div class="temple-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f9ede4"/><g fill="#c73e2e"><rect x="-10" y="26" width="340" height="20"/><rect x="-10" y="76" width="340" height="20"/><rect x="-10" y="126" width="340" height="20"/><rect x="-10" y="176" width="340" height="20"/></g><g fill="#a83226"><rect x="46" y="10" width="14" height="190"/><rect x="260" y="10" width="14" height="190"/><rect x="96" y="34" width="12" height="166"/><rect x="210" y="34" width="12" height="166"/></g><path d="M158 200 h14 l-7 -86 Z" fill="#2b4162" opacity=".18"/></svg></div>
+      <div class="temple-body"><h3>Фусими Инари</h3><div class="temple-loc">Киото · туннель торий</div><p>Святилище богини риса Инари с десятью тысячами алых ворот, тянущихся четыре километра в гору. Лисы-кицунэ здесь посланники богов.</p><span class="temple-tag">вход свободный · открыт всегда</span></div></div>
+    <div class="temple reveal"><div class="temple-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f2f5f0"/><rect x="0" y="140" width="320" height="60" fill="#9db6d2" opacity=".5"/><path d="M0 140 h320 M0 140 q40 -8 80 0 t80 0 t80 0 t80 0" stroke="#7fa3c4" stroke-width="3" fill="none"/><g transform="translate(150,52)"><rect x="18" y="66" width="24" height="24" fill="#3a3f45"/><g fill="#c9a227"><rect x="0" y="52" width="60" height="14"/><rect x="8" y="26" width="44" height="12"/><rect x="16" y="6" width="28" height="10"/></g><path d="M26 6 L30 -4 L34 6 Z" fill="#c9a227"/></g><g fill="#4d6b4a"><circle cx="40" cy="128" r="16"/><circle cx="280" cy="132" r="18"/></g></svg></div>
+      <div class="temple-body"><h3>Кинкаку-дзи</h3><div class="temple-loc">Киото · Золотой павильон</div><p>Трёхэтажный павильон дзен-монастыря, покрытый сусальным золотом. Лучшее отражение — в пруду Кёкоти ранним утром без ветра.</p><span class="temple-tag">500 ¥ вход</span></div></div>
+    <div class="temple reveal"><div class="temple-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#fdf3e7"/><rect x="0" y="150" width="320" height="50" fill="#d8c9a8"/><g fill="#8a5a2b"><path d="M90 150 L120 40 L150 150 Z"/><path d="M170 150 L190 70 L210 150 Z"/><path d="M226 150 L238 92 L250 150 Z"/></g><g fill="#6b4218"><path d="M120 40 L135 82 L120 96 Z"/><path d="M190 70 L200 102 L190 112 Z"/><path d="M238 92 L244 116 L238 124 Z"/></g><g fill="#8a5a2b"><ellipse cx="52" cy="120" rx="5" ry="9"/><ellipse cx="64" cy="120" rx="5" ry="9"/></g></svg></div>
+      <div class="temple-body"><h3>Тодай-дзи</h3><div class="temple-loc">Нара · Большой восточный храм</div><p>Бронзовый Будда Вайрочана 15 метров в высоту — и Зал Большого Будды, крупнейшая в мире деревянная постройка. Вокруг — олени, кланяющиеся за печенье.</p><span class="temple-tag">600 ¥ вход</span></div></div>
+    <div class="temple reveal"><div class="temple-art"><svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#f6efe3"/><g fill="#c73e2e"><rect x="60" y="30" width="200" height="12"/><rect x="70" y="52" width="180" height="8"/><rect x="78" y="58" width="22" height="100"/><rect x="220" y="58" width="22" height="100"/></g><g fill="#c9a227"><circle cx="160" cy="40" r="16"/><path d="M132 110 q28 -44 56 0 q-14 18 -28 18 t-28 -18Z" fill="#e8dcc0"/><circle cx="132" cy="112" r="5"/><circle cx="188" cy="112" r="5"/></g><g fill="#2b4162" opacity=".6"><rect x="104" y="76" width="14" height="20"/><rect x="136" y="76" width="14" height="20"/><rect x="168" y="76" width="14" height="20"/><rect x="200" y="76" width="14" height="20"/></g></svg></div>
+      <div class="temple-body"><h3>Тосёгу</h3><div class="temple-loc">Никко · святилище сёгунов</div><p>Мавзолей сёгуна Токугавы Иэясу: две с половиной сотни золочёных резных панелей, знаменитые обезьяны «не вижу, не слышу, не говорю» и кедровая аллея.</p><span class="temple-tag">1300 ¥ вход</span></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ ПРЕМИУМ ============ -->
+<section id="premium">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">03 · ПОДПИСКА</div>
+    <h2>Премиум-подписка поездки</h2>
+    <p>Уровень комфорта выбирается один раз и сразу учитывается в калькуляторе бюджета ниже. Можно менять и переключаться в любой момент.</p>
+  </div>
+  <div class="tiers">
+    <div class="tier reveal" data-tier="hanami" role="button" tabindex="0">
+      <div class="tier-name">Ханами</div>
+      <div class="tier-price">0 <span>₽ / человек</span></div>
+      <ul class="tier-feats">
+        <li>Самостоятельное посещение храмов</li>
+        <li>Общие поезда и метро</li>
+        <li>Электронный путеводитель по маршруту</li>
+        <li>Базовый список святынь и часов молитвы</li>
+      </ul>
+      <div class="pick">Базовый уровень</div>
+    </div>
+    <div class="tier reveal selected" data-tier="premium" role="button" tabindex="0">
+      <div class="tier-mark">Выбор группы</div>
+      <div class="tier-name">Премиум</div>
+      <div class="tier-price">12 000 <span>₽ / человек</span></div>
+      <ul class="tier-feats">
+        <li>Частный гид в Киото на полный день</li>
+        <li>Ранний вход в Фусими Инари до толп</li>
+        <li>Бронь столиков и чайной церемонии</li>
+        <li>Мобильная сим-карта и проездной в подарок</li>
+        <li>Саппорт в чате 24/7 на русском</li>
+      </ul>
+      <div class="pick">Выбрать премиум</div>
+    </div>
+    <div class="tier reveal" data-tier="imperial" role="button" tabindex="0">
+      <div class="tier-name">Империал</div>
+      <div class="tier-price">35 000 <span>₽ / человек</span></div>
+      <ul class="tier-feats">
+        <li>Всё из уровня «Премиум»</li>
+        <li>Ночь в рёкане с горячими источниками</li>
+        <li>Ужин кайсэки из сезонных блюд</li>
+        <li>Частный трансфер по всему маршруту</li>
+        <li>Фотограф на один день с храмами</li>
+      </ul>
+      <div class="pick">Выбрать империал</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ БЮДЖЕТ ============ -->
+<section id="budget">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">04 · БЮДЖЕТ</div>
+    <h2>Калькулятор на девять человек</h2>
+    <p>Двигайте ползунки — итог пересчитывается мгновенно. Проживание считается по комнатам: при девяти путешественниках это пять номеров.</p>
+  </div>
+  <div class="calc">
+    <div class="panel reveal">
+      <div class="calc-line"><label>Путешественников</label><div class="val"><input class="num-input" id="trav" type="number" min="1" max="40" value="9"> чел. · комнат: <b id="rooms">5</b></div></div>
+      <div class="calc-line"><label>Ночей в отелях</label><div class="val"><span id="nightsV">6</span></div><input id="nights" type="range" min="4" max="12" step="1" value="6" aria-label="Ночи"></div>
+      <div class="calc-line"><label>Перелёт, ₽ на человека</label><div class="val"><span id="flightsV">120 000</span></div></div>
+      <input id="flights" type="range" min="80000" max="220000" step="5000" value="120000" aria-label="Перелёт">
+      <div class="calc-line"><label>Отель, ₽ за номер за ночь</label><div class="val"><span id="hotelV">18 000</span></div></div>
+      <input id="hotel" type="range" min="9000" max="60000" step="1000" value="18000" aria-label="Отель">
+      <div class="calc-line"><label>Питание, ₽ на человека в день</label><div class="val"><span id="foodV">5 000</span></div></div>
+      <input id="food" type="range" min="2500" max="12000" step="500" value="5000" aria-label="Питание">
+      <div class="calc-line"><label>ЖД-проездной, ₽ на человека</label><div class="val"><span id="jrV">30 000</span></div></div>
+      <input id="jr" type="range" min="15000" max="70000" step="5000" value="30000" aria-label="ЖД-проездной">
+      <div class="calc-line"><label>Храмы и впечатления, ₽ на человека</label><div class="val"><span id="expV">8 000</span></div></div>
+      <input id="exp" type="range" min="3000" max="30000" step="1000" value="8000" aria-label="Впечатления">
+    </div>
+    <div class="panel reveal">
+      <div class="total-box">
+        <div class="cap">Итого на группу</div>
+        <div class="sum" id="total">—</div>
+        <div class="pp">≈ <b id="pp">—</b> на человека · подписка: <b id="tierName">Премиум</b></div>
+      </div>
+      <div class="donut-wrap">
+        <svg id="donut" width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Структура расходов">
+          <g transform="translate(95,95)"></g>
+          <circle cx="95" cy="95" r="60" fill="none" stroke="#eee7d6" stroke-width="22"/>
+          <g id="segments"></g>
+          <text id="donutTotal" x="95" y="100" text-anchor="middle" font-size="17" font-family="Georgia, serif" fill="#22252a"></text>
+        </svg>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ СОВЕТЫ ============ -->
+<section id="tips" style="border-top:1px solid var(--line)">
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-num">05 · СОВЕТЫ</div>
+    <h2>Что знать до вылета</h2>
+  </div>
+  <div class="tips">
+    <div class="tip reveal"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#c73e2e" stroke-width="2"/><path d="M10 17 l5 5 l10 -11" stroke="#c73e2e" stroke-width="2.5" fill="none"/></svg><div><b>Билеты в храмы — заранее</b><span>На Кинкаку-дзи и в пагоду Тодай-дзи утром очередь. Приходите к открытию в 8:00.</span></div></div>
+    <div class="tip reveal"><svg viewBox="0 0 34 34"><rect x="6" y="6" width="22" height="22" rx="3" fill="none" stroke="#2b4162" stroke-width="2"/><path d="M6 13 h22 M13 13 v15" stroke="#2b4162" stroke-width="2"/></svg><div><b>Наличные для святынь</b><span>Подношения, паланкины и мелкие храмы берут только наличные йены. Снимайте в банкоматах 7-Eleven.</span></div></div>
+    <div class="tip reveal"><svg viewBox="0 0 34 34"><path d="M17 4 v26 M6 12 h22" stroke="#6f8f6a" stroke-width="2.5" fill="none"/><circle cx="17" cy="26" r="3" fill="#6f8f6a"/></svg><div><b>Дресс-код мечетей — то есть храмов</b><span>В храмах снимайте головные уборы, закрывайте плечи. Перед входом в святилище — мытьё рук у тэмидзуя.</span></div></div>
+    <div class="tip reveal"><svg viewBox="0 0 34 34"><path d="M5 22 Q17 4 29 22" stroke="#c9a227" stroke-width="2.5" fill="none"/><circle cx="17" cy="10" r="3" fill="#c9a227"/><path d="M12 27 h10" stroke="#c9a227" stroke-width="2.5"/></svg><div><b>Рассвет — лучший час</b><span>Фусими Инари и Арасияма пусты до 7:30 утра. Потом — толпы. Премиум-уровень даёт ранний вход официально.</span></div></div>
+    <div class="tip reveal"><svg viewBox="0 0 34 34"><rect x="7" y="8" width="20" height="18" rx="2" fill="none" stroke="#c73e2e" stroke-width="2"/><path d="M7 14 h20 M13 14 v12" stroke="#c73e2e" stroke-width="2"/></svg><div><b>Проездной JR Pass</b><span>Покупайте до вылета: в Японии он дороже. Покрывает синкансэн Токио — Киото — Никко и обратно.</span></div></div>
+    <div class="tip reveal"><svg viewBox="0 0 34 34"><path d="M9 25 q-5 -3 -3 -8 q2 -4 6 -3 q1 -6 7 -5 q5 1 5 6 q5 0 5 5 q0 5 -6 5Z" stroke="#6f8f6a" stroke-width="2" fill="none"/></svg><div><b>Группа из девяти — заранее бронируйте</b><span>Рестораны на 9+ мест и рёканы требуют предзаказы. Это входит в уровень «Премиум».</span></div></div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="wrap">САКУРА-ДО · храмовое путешествие по Японии для девяти путешественников · суммы в калькуляторе ориентировочные</div>
+</footer>
+
+<script>
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009');
+const TIERS = {hanami:{name:'Ханами', cost:0}, premium:{name:'Премиум', cost:12000}, imperial:{name:'Империал', cost:35000}};
+let tier = 'premium';
+const segColors = {'Перелёты':'#c73e2e','Проживание':'#2b4162','Питание':'#c9a227','ЖД-проездной':'#6f8f6a','Впечатления':'#7f5aa8','Подписка':'#b8860b'};
+function recalc(){
+  const trav = Math.max(1, parseInt(document.getElementById('trav').value)||1);
+  const nights = parseInt(document.getElementById('nights').value);
+  const flights = +document.getElementById('flights').value;
+  const hotel = +document.getElementById('hotel').value;
+  const food = +document.getElementById('food').value;
+  const jr = +document.getElementById('jr').value;
+  const exp = +document.getElementById('exp').value;
+  const rooms = Math.ceil(trav/2);
+  const days = nights + 1;
+  const tierCost = TIERS[tier].cost;
+  const parts = {
+    'Перелёты': trav*flights,
+    'Проживание': rooms*hotel*nights,
+    'Питание': trav*food*days,
+    'ЖД-проездной': trav*jr,
+    'Впечатления': trav*exp,
+    'Подписка': trav*tierCost
+  };
+  const total = Object.values(parts).reduce((a,b)=>a+b,0);
+  document.getElementById('rooms').textContent = rooms;
+  document.getElementById('nightsV').textContent = nights;
+  document.getElementById('flightsV').textContent = fmt(flights);
+  document.getElementById('hotelV').textContent = fmt(hotel);
+  document.getElementById('foodV').textContent = fmt(food);
+  document.getElementById('jrV').textContent = fmt(jr);
+  document.getElementById('expV').textContent = fmt(exp);
+  document.getElementById('total').textContent = fmt(total)+' ₽';
+  document.getElementById('pp').textContent = fmt(total/trav)+' ₽';
+  document.getElementById('tierName').textContent = TIERS[tier].name;
+  document.getElementById('donutTotal').textContent = fmt(total/1000)+' тыс.₽';
+  // donut
+  const C = 2*Math.PI*60;
+  let offset = 0, segs = '', leg = '';
+  for (const k in parts){
+    if (parts[k] <= 0) continue;
+    const frac = parts[k]/total;
+    segs += '<circle cx="95" cy="95" r="60" fill="none" stroke="'+segColors[k]+'" stroke-width="22" stroke-dasharray="'+(frac*C-0.6)+' '+(C-frac*C+0.6)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 95 95)"/>';
+    leg += '<div><i style="background:'+segColors[k]+'"></i>'+k+' — '+fmt(parts[k])+' ₽</div>';
+    offset += frac*C;
+  }
+  document.getElementById('segments').innerHTML = segs;
+  document.getElementById('legend').innerHTML = leg;
+}
+['trav','nights','flights','hotel','food','jr','exp'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', recalc);
+});
+document.querySelectorAll('.tier').forEach(t=>{
+  const pick = ()=>{ tier = t.dataset.tier;
+    document.querySelectorAll('.tier').forEach(x=>x.classList.remove('selected'));
+    t.classList.add('selected'); recalc(); };
+  t.addEventListener('click', pick);
+  t.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();} });
+});
+// IntersectionObserver
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('show'); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal, .day').forEach(el=>io.observe(el));
+recalc();
+</script>
+</body>
+</html>
